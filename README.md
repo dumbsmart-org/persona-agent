@@ -26,23 +26,24 @@ pip install persona-agent
 ## Quickstart
 
 ```python
-from persona_agent.core import PersonaAgent
-from persona_agent.profiles import DOCTOR_PROFILE
+from typing import List
+from persona_agent.core import PersonaAgent, ChatMessage
 
 # 1. Define how to call your model
-def dummy_model(prompt: str, **kwargs) -> str:
-  # Replace this with a real LLM call
-  return f"(Model responding to): {prompt[:80]}..."
+def echo_model(messages: List[ChatMessage], **_) -> str:
+  # Replace with real LLM call.
+  if not messages or not messages[-1].content.strip():
+    return "(nothing to echo)\n"
+  return f"{messages[-1].content}"
 
 # 2. Instantiate a PersonaAgent
 agent = PersonaAgent(
-  name="Dr. Maple",
-  model=dummy_model,
-  persona=DOCTOR_PROFILE,
+  name="EchoBot",
+  model=echo_model,
 )
 
 # 3. Interact
-response = agent.react("What are common symptoms of generalized myasthenia gravis?")
+response = agent.react("how r u doing?")
 print(response)
 ```
 
@@ -53,8 +54,8 @@ for 100+ LLMs (OpenAI, Anthropic, Azure, Ollama, etc.). :contentReference[oaicit
 
 ```python
 from persona_agent.core import PersonaAgent
+from persona_agent.lite_llm import make_litellm_chat_model
 from persona_agent.profiles import DOCTOR_PROFILE
-from persona_agent.models import make_litellm_chat_model
 
 # configure LiteLLM via env vars, e.g.
 # export OPENAI_API_KEY="sk-..."
@@ -71,7 +72,7 @@ agent = PersonaAgent(
     persona=DOCTOR_PROFILE,
 )
 
-print(agent.act("Explain generalized myasthenia gravis in patient-friendly language."))
+print(agent.react("Explain generalized myasthenia gravis in patient-friendly language."))
 ```
 
 ## Persona definition
@@ -137,7 +138,7 @@ src/persona_agent/
 
 ## Roadmap
 
-- [ ] Built-in LLM adapters (via [`litellm`](https://github.com/BerriAI/litellm))
+- [x] Built-in LLM adapters (via [`litellm`](https://github.com/BerriAI/litellm))
 - [ ] Vector-based long-term memory
 - [ ] Configuration of persona specs
 - [ ] Multi-agent interactions (follow [MCP](https://modelcontextprotocol.io/docs/getting-started/intro)?)

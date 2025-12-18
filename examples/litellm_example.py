@@ -1,6 +1,6 @@
 from persona_agent.core import PersonaAgent
+from persona_agent.lite_llm import make_litellm_chat_model
 from persona_agent.profiles import DOCTOR_PROFILE
-from persona_agent.models import make_litellm_chat_model
 
 
 def main():
@@ -9,7 +9,7 @@ def main():
   load_dotenv()
 
   # 2. Create LiteLLM chat model
-  chat_model = make_litellm_chat_model(
+  gpt_4o_mini = make_litellm_chat_model(
     model_name="openai/gpt-4o-mini",
     temperature=0.2,
     max_tokens=512,
@@ -18,7 +18,7 @@ def main():
   # 3. Create PersonaAgent with doctor persona
   agent = PersonaAgent(
     name="Dr. Maple",
-    model=chat_model,
+    model=gpt_4o_mini,
     persona=DOCTOR_PROFILE,
   )
   

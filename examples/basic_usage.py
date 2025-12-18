@@ -1,15 +1,20 @@
-from persona_agent.core import PersonaAgent
+from typing import List
+
+from persona_agent.core import PersonaAgent, ChatMessage
 from persona_agent.profiles import DEFAULT_PROFILE
 
-def echo_model(prompt: str, **_) -> str:
+
+def echo_model(messages: List[ChatMessage], **_) -> str:
   # Replace with real LLM call.
-  return f"[ECHO MODEL OUTPUT]\n{prompt}"
+  if not messages or not messages[-1].content.strip():
+    return "(nothing to echo)\n"
+  return f"{messages[-1].content}"
+
 
 def main():
   agent = PersonaAgent(
     name="EchoBot",
     model=echo_model,
-    persona=DEFAULT_PROFILE,
   )
   
   print("PersonaAgent demo. Type 'quit' to exit.\n")

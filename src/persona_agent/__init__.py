@@ -1,7 +1,6 @@
-from .core import PersonaAgent
+from .core import ChatModelCallable, PersonaAgent
 from .memory import Memory, InMemoryMemory, Interaction
 from .skills import SkillRegistry
-from .models import ModelCallable
 
 __all__ = [
   "PersonaAgent",
@@ -9,5 +8,5 @@ __all__ = [
   "InMemoryMemory",
   "Interaction",
   "SkillRegistry",
-  "ModelCallable",
+  "ChatModelCallable",
 ]
